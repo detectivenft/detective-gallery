@@ -17,19 +17,24 @@
   ],
   "invested": [
     {
-      "name": "Collection name 1",
-      "count": "3 pieces",
-      "image": ""
+      "name": "JPEGZ",
+      "url": "https://opensea.io/collection/jpegz"
     },
     {
-      "name": "Collection name 2",
-      "count": "1 piece",
-      "image": ""
+      "name": "Banger Bots",
+      "url": "https://opensea.io/collection/banger-bots"
     },
     {
-      "name": "Collection name 3",
-      "count": "5 pieces",
-      "image": ""
+      "name": "Sloppy Ape Yacht Club",
+      "url": "https://opensea.io/collection/sloppy-ape-yacht-club"
+    },
+    {
+      "name": "GotchiShadows",
+      "url": "https://opensea.io/collection/gotchishadows"
+    },
+    {
+      "name": "MrSheeb",
+      "url": "https://opensea.io/collection/mrsheeb"
     }
   ]
 }
