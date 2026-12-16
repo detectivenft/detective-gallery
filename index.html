@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Profile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0c10; --fg:#f2f2ee; --accent:#c6f432; --accent-hover:#e2ff8a;
+  --muted:#b9bbc2; --muted-2:#a6a8b0; --muted-3:#8e909a; --body:#d4d5da;
+  --line:#262830; --card:#14161c; --slot:#20222b; --slot-hero:#1b1d25; --outline:#444751; --slot-line:#30333d;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Readex Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-hover)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 24px 64px;display:flex;flex-direction:column;gap:96px}
+main{display:flex;flex-direction:column;gap:96px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-weight:700;font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:28px;font-size:15px;line-height:44px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:64px}
+.hero-text{flex:1 1 440px;display:flex;flex-direction:column;gap:24px}
+.eyebrow{color:var(--accent);font-size:16px}
+h1{margin:0;font-size:64px;line-height:1.2;font-weight:700}
+.lead{margin:0;font-size:19px;line-height:1.8;color:var(--muted);max-width:480px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;line-height:52px;font-size:16px}
+.btn{background:var(--accent);color:var(--bg);padding:0 28px;border-radius:999px;font-weight:600}
+.btn:hover{background:var(--accent-hover);color:var(--bg)}
+.btn-outline{border:1px solid var(--outline);color:var(--fg);padding:0 28px;border-radius:999px}
+.btn-outline:hover{color:var(--fg);border-color:var(--accent)}
+.hero-pic{flex:0 1 420px;min-width:260px}
+.slot{display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center}
+.hero-pic .slot,.hero-pic img{width:100%;aspect-ratio:1/1;border-radius:32px;border:1px solid var(--slot-line);display:block;object-fit:cover}
+.hero-pic .slot{background:var(--slot-hero)}
+#about{display:flex;flex-wrap:wrap;gap:32px;border-top:1px solid var(--line);padding-top:48px}
+h2{margin:0;font-size:32px}
+#about h2{flex:1 1 240px}
+#about p{margin:0;flex:999 1 520px;font-size:21px;line-height:1.9;color:var(--body)}
+#mine,#invest{display:flex;flex-direction:column;gap:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+article{background:var(--card);border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:14px}
+article .slot,article img{width:100%;aspect-ratio:1/1;border-radius:16px;display:block;object-fit:cover}
+article .slot{background:var(--slot)}
+h3{margin:0;font-size:20px}
+article p{margin:0;color:var(--muted-2);line-height:1.7}
+article a{line-height:44px}
+#invest{gap:16px}
+#invest h2{margin-bottom:16px}
+.row{display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.thumb{width:72px;height:72px;flex:none;border-radius:16px;background:var(--slot);object-fit:cover;display:block}
+.row .name{flex:1;font-size:20px}
+.row .count{color:var(--muted-2)}
+footer{color:var(--muted-3);font-size:14px}
+.error{padding:48px 0;color:var(--muted);text-align:center}
+@media (max-width:600px){h1{font-size:44px}.wrap,main{gap:72px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <p class="error" id="loading">Loading…</p>
+</div>
+
+<script>
+(function () {
+  var app = document.getElementById('app');
+
+  // Small helper: create an element safely (text goes through textContent, never innerHTML)
+  function el(tag, props, children) {
+    var node = document.createElement(tag);
+    props = props || {};
+    Object.keys(props).forEach(function (k) {
+      if (k === 'class') node.className = props[k];
+      else if (k === 'text') node.textContent = props[k];
+      else node.setAttribute(k, props[k]);
+    });
+    (children || []).forEach(function (c) { if (c) node.appendChild(c); });
+    return node;
+  }
+
+  function picture(src, alt, slotText, imgClass) {
+    if (src) {
+      var img = el('img', { src: src, alt: alt, loading: 'lazy' });
+      if (imgClass) img.className = imgClass;
+      return img;
+    }
+    return el('div', { class: 'slot', text: slotText });
+  }
+
+  function safeUrl(u) {
+    return /^https?:\/\//i.test(u || '') ? u : '#';
+  }
+
+  function render(d) {
+    document.title = d.siteTitle || d.name || 'Profile';
+    app.textContent = '';
+
+    // Header
+    app.appendChild(el('header', {}, [
+      el('div', { class: 'logo', text: d.name }),
+      el('nav', { 'aria-label': 'Main' }, [
+        el('a', { href: '#about', text: 'About' }),
+        el('a', { href: '#mine', text: 'My Collections' }),
+        el('a', { href: '#invest', text: 'Investments' })
+      ])
+    ]));
+
+    var main = el('main');
+
+    // Hero
+    var heroPic = el('div', { class: 'hero-pic' }, [picture(d.avatar, d.name + ' NFT avatar', 'Your NFT avatar')]);
+    main.appendChild(el('section', { class: 'hero' }, [
+      el('div', { class: 'hero-text' }, [
+        el('div', { class: 'eyebrow', text: d.eyebrow }),
+        el('h1', { text: 'Hi, I’m ' + d.name }),
+        el('p', { class: 'lead', text: d.tagline }),
+        el('div', { class: 'actions' }, [
+          el('a', { class: 'btn', href: '#mine', text: 'View my collections' }),
+          el('a', { class: 'btn-outline', href: safeUrl(d.x), target: '_blank', rel: 'noopener noreferrer', text: 'Follow me on X' })
+        ])
+      ]),
+      heroPic
+    ]));
+
+    // About
+    main.appendChild(el('section', { id: 'about' }, [
+      el('h2', { text: 'About' }),
+      el('p', { text: d.about })
+    ]));
+
+    // Created collections
+    var grid = el('div', { class: 'grid' });
+    (d.created || []).forEach(function (c) {
+      grid.appendChild(el('article', {}, [
+        picture(c.image, c.title, 'Collection image'),
+        el('h3', { text: c.title }),
+        el('p', { text: c.desc }),
+        el('a', { href: safeUrl(c.url), target: '_blank', rel: 'noopener noreferrer', text: 'View on OpenSea' })
+      ]));
+    });
+    main.appendChild(el('section', { id: 'mine' }, [el('h2', { text: 'Collections I Created' }), grid]));
+
+    // Invested collections
+    var invest = el('section', { id: 'invest' }, [el('h2', { text: 'Collections I Invest In' })]);
+    (d.invested || []).forEach(function (i) {
+      var thumb = i.image ? el('img', { class: 'thumb', src: i.image, alt: '', loading: 'lazy' }) : el('div', { class: 'thumb' });
+      invest.appendChild(el('div', { class: 'row' }, [
+        thumb,
+        el('div', { class: 'name', text: i.name }),
+        el('div', { class: 'count', text: i.count })
+      ]));
+    });
+    main.appendChild(invest);
+
+    app.appendChild(main);
+
+    // Footer
+    app.appendChild(el('footer', {}, [
+      el('a', { href: safeUrl(d.x), target: '_blank', rel: 'noopener noreferrer', text: d.xHandle + ' on X' })
+    ]));
+  }
+
+  fetch('data.json')
+    .then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(render)
+    .catch(function (e) {
+      app.textContent = '';
+      app.appendChild(el('p', { class: 'error', text: 'Could not load data.json (' + e.message + '). Open the page through a web server, not directly from the file.' }));
+    });
+})();
+</script>
+</body>
+</html>

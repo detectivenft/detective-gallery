@@ -1,0 +1,35 @@
+{
+  "name": "Detective",
+  "siteTitle": "Detective's Gallery",
+  "eyebrow": "NFT artist, collector & investor",
+  "tagline": "Ten years in the NFT space, collecting art and creativity I believe in.",
+  "about": "I've been part of the NFT world for over ten years, and my passion for it has only grown with time. I collect pieces that genuinely speak to me, because I believe lasting value comes from real art, creativity, and passion. This gallery is where I share the collections I love.",
+  "avatar": "images/avatar.png",
+  "x": "https://x.com/detectivexnft",
+  "xHandle": "@detectivexnft",
+  "created": [
+    {
+      "title": "Collection 1",
+      "desc": "Short description and number of pieces",
+      "image": "",
+      "url": "https://opensea.io/"
+    },
+    {
+      "title": "Collection 2",
+      "desc": "Short description and number of pieces",
+      "image": "",
+      "url": "https://opensea.io/"
+    },
+    {
+      "title": "Collection 3",
+      "desc": "Short description and number of pieces",
+      "image": "",
+      "url": "https://opensea.io/"
+    }
+  ],
+  "invested": [
+    { "name": "Collection name 1", "count": "3 pieces", "image": "" },
+    { "name": "Collection name 2", "count": "1 piece", "image": "" },
+    { "name": "Collection name 3", "count": "5 pieces", "image": "" }
+  ]
+}
