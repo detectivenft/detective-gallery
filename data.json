@@ -9,27 +9,27 @@
   "xHandle": "@detectivexnft",
   "created": [
     {
-      "title": "Collection 1",
-      "desc": "Short description and number of pieces",
-      "image": "",
-      "url": "https://opensea.io/"
-    },
-    {
-      "title": "Collection 2",
-      "desc": "Short description and number of pieces",
-      "image": "",
-      "url": "https://opensea.io/"
-    },
-    {
-      "title": "Collection 3",
-      "desc": "Short description and number of pieces",
-      "image": "",
-      "url": "https://opensea.io/"
+      "title": "Pixel Bunny Punks",
+      "desc": "A pixel art collection of bunny punks. Created by me.",
+      "image": "images/pixel-bunny-punks.png",
+      "url": "https://opensea.io/collection/pixel-bunny-punks"
     }
   ],
   "invested": [
-    { "name": "Collection name 1", "count": "3 pieces", "image": "" },
-    { "name": "Collection name 2", "count": "1 piece", "image": "" },
-    { "name": "Collection name 3", "count": "5 pieces", "image": "" }
+    {
+      "name": "Collection name 1",
+      "count": "3 pieces",
+      "image": ""
+    },
+    {
+      "name": "Collection name 2",
+      "count": "1 piece",
+      "image": ""
+    },
+    {
+      "name": "Collection name 3",
+      "count": "5 pieces",
+      "image": ""
+    }
   ]
 }
