@@ -57,24 +57,33 @@ h2{margin:0;font-size:32px}
 #about h2{flex:1 1 240px}
 #about p{margin:0;flex:999 1 520px;font-size:21px;line-height:1.9;color:var(--body)}
 #mine,#invest{display:flex;flex-direction:column;gap:32px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
-.grid.sm{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
-.card{position:relative;display:flex;flex-direction:column;gap:14px;padding:14px;background:linear-gradient(180deg,#191c24,var(--card));border:1px solid var(--line);border-radius:24px;color:var(--fg);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-a.card:hover{color:var(--fg);transform:translateY(-6px);border-color:var(--accent);box-shadow:0 18px 40px -18px rgba(198,244,50,.4)}
-.card .pic{width:100%;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:var(--slot);display:flex;align-items:center;justify-content:center}
-.card .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
-a.card:hover .pic img{transform:scale(1.06)}
+.head{display:flex;align-items:center;gap:14px}
+.chip{border:1px solid var(--outline);border-radius:999px;padding:2px 12px;font-size:14px;line-height:24px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px}
+.stack{display:flex;flex-direction:column;gap:24px}
+.card{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:12px;padding:10px 10px 12px;border-radius:26px;background:#101217;border:1px solid rgba(255,255,255,.07);color:var(--fg);transition:border-color .3s}
+.card .glow{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:30px;filter:blur(36px) saturate(1.5);transform:scale(.94) translateY(6%);opacity:0;transition:opacity .45s;pointer-events:none}
+.card .pic{aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#262a36,#161920);display:grid;place-items:center}
+.card .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .card .letter{font-size:56px;font-weight:700;color:var(--accent)}
-.card .info{display:flex;flex-direction:column;gap:6px;padding:0 6px}
-.card h3{margin:0;font-size:20px;line-height:1.3}
-.card p{margin:0;color:var(--muted-2);line-height:1.7;font-size:15px}
-.card .count{color:var(--muted-2);font-size:14px}
-.card .go{white-space:nowrap;margin-top:auto;padding:4px 6px 6px;color:var(--accent);font-size:14px;font-weight:600}
-.card .go span{display:inline-block;transition:transform .2s}
-a.card:hover .go span{transform:translate(3px,-3px)}
-a.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){.card,.card .pic img,.card .go span{transition:none}a.card:hover{transform:none}a.card:hover .pic img{transform:none}}
-@media (max-width:600px){.grid{grid-template-columns:1fr}.grid.sm{grid-template-columns:repeat(2,1fr);gap:14px}.card{padding:10px;border-radius:20px}.card h3{font-size:17px}.card .go{font-size:13px}}
+.card .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6px}
+.card h3{margin:0;font-size:17px;font-weight:600;line-height:1.3}
+.card .arrow{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--outline);color:var(--fg);font-size:16px;transition:background .25s,color .25s,border-color .25s}
+a.card:hover{border-color:rgba(198,244,50,.5)}
+a.card:hover .glow{opacity:.5}
+a.card:hover .pic img{transform:scale(1.07)}
+a.card:hover .arrow{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+a.card:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.card.feature{flex-direction:row;align-items:stretch;gap:36px;padding:14px;max-width:880px;border-radius:32px}
+.feature .pic{flex:0 0 min(46%,380px);border-radius:22px}
+.feature .body{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:12px 20px 12px 0}
+.feature h3{font-size:34px;line-height:1.15}
+.feature p{margin:0;color:var(--muted);font-size:17px;line-height:1.75}
+.feature .cta{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:0 22px;line-height:46px;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:600;font-size:15px}
+@media (hover:none){.card .glow{opacity:.28}}
+@media (prefers-reduced-motion:reduce){.card,.card .glow,.card .pic img,.card .arrow{transition:none}a.card:hover .pic img{transform:none}}
+@media (max-width:700px){.card.feature{flex-direction:column;gap:14px}.feature .pic{flex:none}.feature .body{padding:4px 8px 10px}.feature h3{font-size:26px}}
+@media (max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}.card{padding:8px 8px 10px;border-radius:22px}.card h3{font-size:15px}.card .arrow{display:none}.card .meta{padding:0 4px}.head h2{font-size:26px}}
 footer{color:var(--muted-3);font-size:14px}
 .error{padding:48px 0;color:var(--muted);text-align:center}
 @media (max-width:600px){h1{font-size:44px}.wrap,main{gap:72px}}
@@ -155,40 +164,50 @@ footer{color:var(--muted-3);font-size:14px}
       el('p', { text: d.about })
     ]));
 
-    // Card helper: a whole-card link when there is a valid URL, a plain card otherwise
-    function card(url, pic, info, goText) {
-      var kids = [pic, el('div', { class: 'info' }, info)];
-      var ok = /^https?:\/\//i.test(url || '');
-      if (ok) kids.push(el('div', { class: 'go' }, [document.createTextNode(goText + ' '), el('span', { text: '↗' })]));
-      return ok
-        ? el('a', { class: 'card', href: url, target: '_blank', rel: 'noopener noreferrer' }, kids)
-        : el('div', { class: 'card' }, kids);
-    }
-    function thumb(src, alt, letter) {
-      return el('div', { class: 'pic' }, [
-        src ? el('img', { src: src, alt: alt, loading: 'lazy' }) : el('span', { class: 'letter', text: letter })
+    // Card: a whole-card link when there is a valid URL, a plain card otherwise
+    function card(o) {
+      var ok = /^https?:\/\//i.test(o.url || '');
+      var kids = [];
+      if (o.image) kids.push(el('img', { class: 'glow', src: o.image, alt: '', 'aria-hidden': 'true', loading: 'lazy' }));
+      var pic = el('div', { class: 'pic' }, [
+        o.image ? el('img', { src: o.image, alt: o.name, loading: 'lazy' }) : el('span', { class: 'letter', text: (o.name || '?').charAt(0).toUpperCase() })
       ]);
+      kids.push(pic);
+      if (o.feature) {
+        kids.push(el('div', { class: 'body' }, [
+          el('h3', { text: o.name }),
+          o.desc ? el('p', { text: o.desc }) : null,
+          ok ? el('span', { class: 'cta', text: 'View on OpenSea ↗' }) : null
+        ]));
+      } else {
+        kids.push(el('div', { class: 'meta' }, [
+          el('h3', { text: o.name }),
+          ok ? el('span', { class: 'arrow', 'aria-hidden': 'true', text: '↗' }) : null
+        ]));
+      }
+      var props = { class: 'card' + (o.feature ? ' feature' : '') };
+      if (ok) { props.href = o.url; props.target = '_blank'; props.rel = 'noopener noreferrer'; props['aria-label'] = o.name + ' on OpenSea'; }
+      return el(ok ? 'a' : 'div', props, kids);
+    }
+    function head(title, n) {
+      return el('div', { class: 'head' }, [el('h2', { text: title }), el('span', { class: 'chip', text: String(n) })]);
     }
 
     // Created collections
-    var grid = el('div', { class: 'grid' });
-    (d.created || []).forEach(function (c) {
-      grid.appendChild(card(c.url, thumb(c.image, c.title, (c.title || '?').charAt(0).toUpperCase()), [
-        el('h3', { text: c.title }),
-        c.desc ? el('p', { text: c.desc }) : null
-      ], 'View on OpenSea'));
+    var created = d.created || [];
+    var stack = el('div', { class: 'stack' });
+    created.forEach(function (c) {
+      stack.appendChild(card({ name: c.title, desc: c.desc, image: c.image, url: c.url, feature: true }));
     });
-    main.appendChild(el('section', { id: 'mine' }, [el('h2', { text: 'Collections I Created' }), grid]));
+    main.appendChild(el('section', { id: 'mine' }, [head('Collections I Created', created.length), stack]));
 
     // Invested collections
-    var igrid = el('div', { class: 'grid sm' });
-    (d.invested || []).forEach(function (i) {
-      igrid.appendChild(card(i.url, thumb(i.image, i.name, (i.name || '?').charAt(0).toUpperCase()), [
-        el('h3', { text: i.name }),
-        i.count ? el('div', { class: 'count', text: i.count }) : null
-      ], 'View on OpenSea'));
+    var invested = d.invested || [];
+    var igrid = el('div', { class: 'grid' });
+    invested.forEach(function (i) {
+      igrid.appendChild(card({ name: i.name, image: i.image, url: i.url }));
     });
-    main.appendChild(el('section', { id: 'invest' }, [el('h2', { text: 'Collections I Invest In' }), igrid]));
+    main.appendChild(el('section', { id: 'invest' }, [head('Collections I Invest In', invested.length), igrid]));
 
     app.appendChild(main);
 
