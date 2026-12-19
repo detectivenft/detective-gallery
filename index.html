@@ -50,8 +50,21 @@ h1{margin:0;font-size:64px;line-height:1.2;font-weight:700}
 .btn-outline:hover{color:var(--fg);border-color:var(--accent)}
 .hero-pic{flex:0 1 420px;min-width:260px}
 .slot{display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center}
-.hero-pic .slot,.hero-pic img{width:100%;aspect-ratio:1/1;border-radius:32px;border:1px solid var(--slot-line);display:block;object-fit:cover}
+.hero-pic .slot{width:100%;aspect-ratio:1/1;border-radius:32px;border:1px solid var(--slot-line);display:block}
 .hero-pic .slot{background:var(--slot-hero)}
+.pfp{display:block;position:relative;padding:3px;border-radius:38px;color:var(--fg);background:conic-gradient(from 210deg,var(--accent),#5fd1b5,#ff4fd8,var(--accent));box-shadow:0 34px 80px -34px rgba(198,244,50,.4);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.pfp.live{transition:transform .12s ease-out}
+.pfp-in{position:relative;aspect-ratio:1/1;border-radius:35px;overflow:hidden;background:#111}
+.pfp-in img{width:100%;height:100%;object-fit:cover;display:block}
+.foil{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.1;transition:opacity .3s;background:radial-gradient(circle at var(--mx,50%) var(--my,25%),rgba(255,255,255,.9),transparent 48%),linear-gradient(115deg,transparent 28%,rgba(255,80,220,.55) 45%,rgba(80,255,220,.55) 56%,transparent 72%);background-size:100% 100%,220% 220%;background-position:0 0,var(--mx,50%) var(--my,50%)}
+.pfp:hover .foil{opacity:.55}
+.plate{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 20px;border-radius:24px;background:rgba(11,12,16,.55);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.plate strong{display:block;font-size:19px;line-height:1.3}
+.plate .handle{display:block;color:var(--muted);font-size:14px}
+.pfp .arrow{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);font-size:17px;transition:background .25s,color .25s,border-color .25s}
+a.pfp:hover .arrow{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+a.pfp:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+@media (prefers-reduced-motion:reduce){.pfp{transform:none!important;transition:none}}
 #about{display:flex;flex-wrap:wrap;gap:32px;border-top:1px solid var(--line);padding-top:48px}
 h2{margin:0;font-size:32px}
 #about h2{flex:1 1 240px}
@@ -61,8 +74,9 @@ h2{margin:0;font-size:32px}
 .chip{border:1px solid var(--outline);border-radius:999px;padding:2px 12px;font-size:14px;line-height:24px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px}
 .stack{display:flex;flex-direction:column;gap:24px}
-.card{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:12px;padding:10px 10px 12px;border-radius:26px;background:#101217;border:1px solid rgba(255,255,255,.07);color:var(--fg);transition:border-color .3s}
-.card .glow{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:30px;filter:blur(36px) saturate(1.5);transform:scale(.94) translateY(6%);opacity:0;transition:opacity .45s;pointer-events:none}
+.card{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:12px;padding:10px 10px 12px;border-radius:26px;border:1px solid rgba(255,255,255,.07);color:var(--fg);transition:border-color .3s}
+.card::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#101217}
+.card .glow{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;border-radius:30px;filter:blur(36px) saturate(1.5);transform:scale(.94) translateY(6%);opacity:0;transition:opacity .45s;pointer-events:none}
 .card .pic{aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#262a36,#161920);display:grid;place-items:center}
 .card .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .card .letter{font-size:56px;font-weight:700;color:var(--accent)}
@@ -143,8 +157,42 @@ footer{color:var(--muted-3);font-size:14px}
 
     var main = el('main');
 
+    // Avatar as a collectible: gradient frame, holographic foil and tilt that follow the pointer
+    function pfp(d) {
+      var ok = /^https?:\/\//i.test(d.x || '');
+      var props = { class: 'pfp' };
+      if (ok) { props.href = d.x; props.target = '_blank'; props.rel = 'noopener noreferrer'; props['aria-label'] = d.name + ' on X'; }
+      var node = el(ok ? 'a' : 'div', props, [
+        el('div', { class: 'pfp-in' }, [
+          el('img', { src: d.avatar, alt: d.name + ' NFT avatar' }),
+          el('div', { class: 'foil', 'aria-hidden': 'true' }),
+          el('div', { class: 'plate' }, [
+            el('div', {}, [el('strong', { text: d.name }), d.xHandle ? el('span', { class: 'handle', text: d.xHandle }) : null]),
+            ok ? el('span', { class: 'arrow', 'aria-hidden': 'true', text: '↗' }) : null
+          ])
+        ])
+      ]);
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!calm) {
+        node.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          var r = node.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          node.classList.add('live');
+          node.style.setProperty('--ry', ((x - 0.5) * 14).toFixed(2) + 'deg');
+          node.style.setProperty('--rx', ((0.5 - y) * 14).toFixed(2) + 'deg');
+          node.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+          node.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        });
+        node.addEventListener('pointerleave', function () {
+          node.classList.remove('live');
+          ['--rx', '--ry', '--mx', '--my'].forEach(function (k) { node.style.removeProperty(k); });
+        });
+      }
+      return node;
+    }
+
     // Hero
-    var heroPic = el('div', { class: 'hero-pic' }, [picture(d.avatar, d.name + ' NFT avatar', 'Your NFT avatar')]);
+    var heroPic = el('div', { class: 'hero-pic' }, [d.avatar ? pfp(d) : picture(d.avatar, d.name + ' NFT avatar', 'Your NFT avatar')]);
     main.appendChild(el('section', { class: 'hero' }, [
       el('div', { class: 'hero-text' }, [
         el('div', { class: 'eyebrow', text: d.eyebrow }),
