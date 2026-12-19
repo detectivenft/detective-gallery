@@ -18,23 +18,23 @@
   "invested": [
     {
       "name": "JPEGZ",
-      "image": "images/jpegz.webp"
+      "image": "images/JPEGZ logo.webp"
     },
     {
       "name": "Banger Bots",
-      "image": "images/banger-bots.png"
+      "image": "images/Banger Bots logo.png"
     },
     {
       "name": "Sloppy Ape Yacht Club",
-      "image": "images/sloppy-ape.webp"
+      "image": "images/Sloppy Ape Yacht Club logo.webp"
     },
     {
       "name": "GotchiShadows",
-      "image": "images/gotchishadows.png"
+      "image": "images/Gotchi Shadows logo.png"
     },
     {
       "name": "MrSheeb",
-      "image": "images/mrsheeb.png"
+      "image": "images/Mr. Sheeb logo.png"
     }
   ]
 }
