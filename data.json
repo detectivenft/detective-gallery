@@ -18,23 +18,23 @@
   "invested": [
     {
       "name": "JPEGZ",
-      "url": "https://opensea.io/collection/jpegz"
+      "image": "images/jpegz.webp"
     },
     {
       "name": "Banger Bots",
-      "url": "https://opensea.io/collection/banger-bots"
+      "image": "images/banger-bots.png"
     },
     {
       "name": "Sloppy Ape Yacht Club",
-      "url": "https://opensea.io/collection/sloppy-ape-yacht-club"
+      "image": "images/sloppy-ape.webp"
     },
     {
       "name": "GotchiShadows",
-      "url": "https://opensea.io/collection/gotchishadows"
+      "image": "images/gotchishadows.png"
     },
     {
       "name": "MrSheeb",
-      "url": "https://opensea.io/collection/mrsheeb"
+      "image": "images/mrsheeb.png"
     }
   ]
 }

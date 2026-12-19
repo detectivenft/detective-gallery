@@ -66,14 +66,10 @@ article p{margin:0;color:var(--muted-2);line-height:1.7}
 article a{line-height:44px}
 #invest{gap:16px}
 #invest h2{margin-bottom:16px}
-.row{display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding-bottom:16px;color:var(--fg)}
-a.row:hover{color:var(--fg)}
-a.row:hover .name{color:var(--accent)}
-.thumb.ph{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px;color:var(--accent);border:1px solid var(--slot-line)}
+.row{display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding-bottom:16px}
 .thumb{width:72px;height:72px;flex:none;border-radius:16px;background:var(--slot);object-fit:cover;display:block}
 .row .name{flex:1;font-size:20px}
-.row .count{color:var(--muted-2);white-space:nowrap}
-a.row:hover .count{color:var(--accent)}
+.row .count{color:var(--muted-2)}
 footer{color:var(--muted-3);font-size:14px}
 .error{padding:48px 0;color:var(--muted);text-align:center}
 @media (max-width:600px){h1{font-size:44px}.wrap,main{gap:72px}}
@@ -108,10 +104,6 @@ footer{color:var(--muted-3);font-size:14px}
       return img;
     }
     return el('div', { class: 'slot', text: slotText });
-  }
-
-  function placeholder(name) {
-    return el('div', { class: 'thumb ph', 'aria-hidden': 'true', text: (name || '?').trim().charAt(0).toUpperCase() });
   }
 
   function safeUrl(u) {
@@ -173,19 +165,11 @@ footer{color:var(--muted-3);font-size:14px}
     // Invested collections
     var invest = el('section', { id: 'invest' }, [el('h2', { text: 'Collections I Invest In' })]);
     (d.invested || []).forEach(function (i) {
-      var m = /\/collection\/([^\/?#]+)/.exec(i.url || '');
-      var src = i.image || (m ? 'images/' + m[1] + '.png' : '');
-      var thumb = placeholder(i.name);
-      if (src) {
-        var img = el('img', { class: 'thumb', src: src, alt: '', loading: 'lazy' });
-        img.addEventListener('error', function () { if (img.parentNode) img.parentNode.replaceChild(placeholder(i.name), img); });
-        thumb = img;
-      }
-      var link = /^https?:\/\//i.test(i.url || '');
-      invest.appendChild(el(link ? 'a' : 'div', link ? { class: 'row', href: i.url, target: '_blank', rel: 'noopener noreferrer' } : { class: 'row' }, [
+      var thumb = i.image ? el('img', { class: 'thumb', src: i.image, alt: '', loading: 'lazy' }) : el('div', { class: 'thumb' });
+      invest.appendChild(el('div', { class: 'row' }, [
         thumb,
         el('div', { class: 'name', text: i.name }),
-        el('div', { class: 'count', text: i.count || (link ? 'View on OpenSea ↗' : '') })
+        el('div', { class: 'count', text: i.count })
       ]));
     });
     main.appendChild(invest);
